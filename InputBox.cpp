@@ -19,8 +19,13 @@ void InputBox::formatInput() {
     if (m_buffer.ends_with('.')) {
         m_buffer.pop_back();
     }
-    else if (m_canBeNegative == false && m_buffer == L"0") {
-        m_buffer = L"0.01";
+    else if (m_buffer == L"0" || m_buffer == L"") {
+        if (m_canBeNegative == false) {
+            m_buffer = L"0.02";
+        }
+        else{
+            m_buffer = L"0";
+        }
     }
 }
 void InputBox::handleEvent(const sf::Event& event, sf::Vector2f mousePos) {
